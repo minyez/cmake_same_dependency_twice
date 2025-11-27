@@ -13,8 +13,7 @@ enable_language(CXX)
 
 add_library(mylib SHARED src/mylib.cpp)
 
-if (TARGET dep)
-else()
+if (NOT TARGET dep::dep)
   add_subdirectory(dep)
   # # Error with
   # add_subdirectory("${PATH_EXTERNAL_DEP}")
@@ -32,5 +31,5 @@ else()
   # # See documentation for policy CMP0002 for more details.
 endif()
 
-target_link_libraries(mylib PRIVATE dep)
-target_include_directories(mylib PRIVATE dep)
+target_link_libraries(mylib PUBLIC dep::dep)
+target_include_directories(mylib PRIVATE dep::dep)

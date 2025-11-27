@@ -7,6 +7,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 enable_language(CXX)
 
-add_library(dep STATIC)
+add_library(dep STATIC utils.cpp)
 target_include_directories(dep PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_sources(dep PUBLIC utils.cpp)
+add_library(dep::dep ALIAS dep)

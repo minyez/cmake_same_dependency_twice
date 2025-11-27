@@ -11,7 +11,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 enable_language(CXX)
 
-add_library(mylib SHARED src/mylib.cpp)
+if (BUILD_SHARED_LIBS)
+  add_library(mylib SHARED src/mylib.cpp)
+else()
+  add_library(mylib STATIC src/mylib.cpp)
+endif()
+
 
 if (NOT TARGET dep::dep)
   add_subdirectory(dep)
@@ -31,5 +36,5 @@ if (NOT TARGET dep::dep)
   # # See documentation for policy CMP0002 for more details.
 endif()
 
-target_link_libraries(mylib PUBLIC dep::dep)
+target_link_libraries(mylib PRIVATE dep::dep)
 target_include_directories(mylib PRIVATE dep::dep)

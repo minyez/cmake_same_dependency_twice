@@ -1,6 +1,10 @@
 #include "mylib.h"
+#include <iostream>
 
 int main (int argc, char *argv[]) {
-    int c= mylib::add(1, 2);
+    using namespace std;
+    int c = mylib::add(1, 2);
+
+    cout << "c = " << c << endl;
     return 0;
 }

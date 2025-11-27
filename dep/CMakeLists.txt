@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.13)
+
+project(dep NONE)
+
+# C++ standard requirement
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+enable_language(CXX)
+
+add_library(dep STATIC)
+target_include_directories(dep PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_sources(dep PUBLIC utils.cpp)
